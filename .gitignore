@@ -1,0 +1,27 @@
+# Build and release output
+bin/
+obj/
+dist/
+dist-*/
+artifacts/
+TestResults/
+
+# IDE settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local diagnostics and secrets
+*.log
+.env
+.env.*
+!.env.example
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
