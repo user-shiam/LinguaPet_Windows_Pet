@@ -1,31 +1,11 @@
-# Privacy information
+# LinguaPet privacy
 
-LinguaPet is a Windows language assistant. Online services are disabled when the app starts. Users must enable them for the current session before a lookup or pronunciation request can be sent.
+LinguaPet translates, looks up words, and synthesizes speech locally using the bundled English and German models. The running app has no online providers, telemetry, accounts, microphone access, automatic model downloads, or saved lookup history. Your lookup text is not sent over the network.
 
-## Data sent to providers
+The separate developer setup script downloads engines and language data before packaging. Download hosts receive ordinary connection metadata during that setup. The installed app never calls that script.
 
-- MyMemory receives the text and source/target language codes for translation.
-- Wiktionary receives individual words and provides dictionary definitions. Free Dictionary API is an English fallback.
-- Google receives the pronounced text and language code through an unofficial Google Translate pronunciation endpoint.
+Text stays in application and local worker memory until those processes close. Windows paging, crash dumps, and clipboard history are controlled by Windows. Copy replaces the clipboard. Selection capture is invoked explicitly with Ctrl+Alt+L; it simulates Ctrl+C and restores clipboard formats where possible. Protected apps and unusual formats may not work.
 
-Providers receive network metadata such as IP addresses and may retain requests under their policies. LinguaPet cannot control or promise their retention practices. Do not submit confidential text, passwords, or personal records.
+Speech is generated as a uniquely named WAV in the Windows temporary folder. Deletion is attempted after playback and cancellation. A crash or access error can leave a temporary file. LinguaPet does not record audio.
 
-Provider information:
-
-- https://mymemory.translated.net/doc/spec.php
-- https://translated.com/privacy-policy
-- https://foundation.wikimedia.org/wiki/Policy:Privacy_policy
-- https://dictionaryapi.dev/
-- https://policies.google.com/privacy
-
-## Local behavior
-
-There are no accounts, analytics, advertisements, microphone recording, or saved lookup history in this build. Input and results remain in memory while the app runs. Audio is downloaded to a randomly named MP3 in the Windows temporary directory and deletion is attempted after playback, failure, or cancellation. A crash, forced termination, or file-access error can leave temporary audio behind.
-
-Ctrl+Alt+L simulates Ctrl+C in the active app only when invoked. It copies the selected text into the panel for review and does not automatically send it online. Clipboard restoration is best effort and some formats may not survive. The Copy button intentionally replaces clipboard contents.
-
-Disabling online services cancels ongoing work. It cannot recall requests already transmitted. Consent is not saved across restarts. Close the pet using its right-click Exit command.
-
-## Publication status
-
-This describes the current development build. Before distributing through the Microsoft Store, the publisher must review provider terms, publish a public privacy policy with a real publisher identity and support contact, and ensure the Store disclosures match the shipped version. This repository is not a certification or legal compliance guarantee.
+See THIRD_PARTY_NOTICES.md for local model and dictionary attribution.

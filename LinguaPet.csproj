@@ -14,5 +14,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="tests/**/*.cs" />
+    <Compile Remove="OfflineRuntime/**/*.cs" />
+    <Content Include="OfflineRuntime/**/*;offline/worker.py;PRIVACY.md;SECURITY.md;THIRD_PARTY_NOTICES.md" Exclude="OfflineRuntime/**/__pycache__/**;OfflineRuntime/**/*.pyc" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
 </Project>

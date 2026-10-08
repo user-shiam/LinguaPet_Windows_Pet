@@ -77,10 +77,9 @@
                 </ScrollViewer>
             </Border>
             <StackPanel Grid.Row="5" Margin="0,12,0,0">
-                <CheckBox x:Name="OnlineConsent" Content="Allow online lookup and pronunciation this session" Foreground="#D4DEEE" FontSize="11" Margin="0,0,0,6" Unchecked="OnlineConsent_Unchecked"/>
                 <Button Content="Privacy details" Click="Privacy_Click" HorizontalAlignment="Left" Background="Transparent" BorderThickness="0" Foreground="#62DCC3" Padding="0,2" Margin="0,0,0,4"/>
-                <TextBlock x:Name="StatusText" Text="Ready" Foreground="#A4B3C8" FontSize="11" TextWrapping="Wrap"/>
-                <TextBlock Text="Online lookup sends text to translation and dictionary services. Pronunciation sends text to Google." TextWrapping="Wrap" Foreground="#798CA9" FontSize="10" Margin="0,5,0,0"/>
+                <TextBlock x:Name="StatusText" Text="Offline · Ready" Foreground="#A4B3C8" FontSize="11" TextWrapping="Wrap"/>
+                <TextBlock Text="English + German · Works offline · No microphone" TextWrapping="Wrap" Foreground="#798CA9" FontSize="10" Margin="0,5,0,0"/>
             </StackPanel>
         </Grid>
     </Border>

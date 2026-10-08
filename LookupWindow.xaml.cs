@@ -1,5 +1,5 @@
 using System.ComponentModel;
-using System.Net.Http;
+
 using System.Windows;
 using System.Windows.Input;
 using LinguaPet.Models;
@@ -9,7 +9,7 @@ namespace LinguaPet;
 
 public partial class LookupWindow : Window
 {
-    private readonly HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(14) };
+
     private readonly TranslationService _translations;
     private readonly DictionaryService _dictionary;
     private readonly SpeechService _speech = new();
@@ -22,9 +22,9 @@ public partial class LookupWindow : Window
     public LookupWindow()
     {
         InitializeComponent();
-        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("LinguaPet/1.1 (Windows language learning assistant)");
-        _translations = new TranslationService(_httpClient);
-        _dictionary = new DictionaryService(_httpClient);
+
+        _translations = new TranslationService();
+        _dictionary = new DictionaryService();
         SourceLanguage.ItemsSource = LanguageOption.All;
         TargetLanguage.ItemsSource = LanguageOption.All;
         SourceLanguage.SelectedIndex = 1;
@@ -67,7 +67,7 @@ public partial class LookupWindow : Window
 
     private async Task RunLookupAsync()
     {
-        if (!CanUseOnlineServices()) return;
+
         string text = InputText.Text.Trim();
         if (text.Length == 0)
         {
@@ -145,7 +145,7 @@ public partial class LookupWindow : Window
 
             ShowStatus(translationError == null
                 ? $"{From.Name} → {To.Name} · Ready"
-                : $"Translation service: {translationError}");
+                : $"Local translation: {translationError}");
         }
         finally
         {
@@ -168,7 +168,7 @@ public partial class LookupWindow : Window
 
     private async Task SpeakAsync(string text, LanguageOption language)
     {
-        if (!CanUseOnlineServices()) return;
+
         try
         {
             ShowStatus($"Pronouncing in {language.Name} (slowly).");
@@ -201,35 +201,19 @@ public partial class LookupWindow : Window
         }
     }
 
-    private bool CanUseOnlineServices()
-    {
-        if (OnlineConsent.IsChecked == true) return true;
-        ShowStatus("Read Privacy details and enable online services before sending text.");
-        return false;
-    }
-
-    private void OnlineConsent_Unchecked(object sender, RoutedEventArgs e)
-    {
-        _activeRequest?.Cancel();
-        _speech.Cancel();
-        ShowStatus("Online services disabled. Requests already sent cannot be recalled.");
-    }
-
     private void Privacy_Click(object sender, RoutedEventArgs e)
     {
         MessageBox.Show(this,
-            "LinguaPet sends the text you choose and language codes to MyMemory for translation, Wiktionary / Free Dictionary API for word meanings, and Google for pronunciation. These providers also receive your IP address and request metadata, and may keep requests under their own policies.\n\n" +
-            "Online services are off until you enable them for this session. The selection shortcut only fills the input; review it before sending. Unchecking the option cancels active requests but cannot recall data already sent.\n\n" +
-            "Pronunciation uses Google's online voice and needs internet access. This app does not access your microphone. Downloaded audio is saved temporarily in your Windows temp folder and deleted after playback; a crash can leave a temporary file.\n\n" +
-            "LinguaPet has no analytics, accounts, or saved lookup history. Text stays in memory while the app is open.\n\n" +
-            "The shortcut simulates Ctrl+C only when invoked. Clipboard restoration is best effort. Copy intentionally replaces your clipboard.\n\n" +
-            "Avoid sending passwords, personal records, and confidential text to online services. Google pronunciation uses an unofficial public endpoint. This development build has not been certified for the Microsoft Store.",
+            "Translation, pronunciation and dictionaries run locally. LinguaPet does not send your text to any provider, access your microphone, or save lookup history.\n\n" +
+            "Pronunciation creates a temporary WAV file and deletes it after playback. A crash can leave that file in your Windows temp folder.\n\n" +
+            "The selection shortcut simulates Ctrl+C only when invoked and restores the clipboard where possible. Copy intentionally replaces your clipboard.\n\n" +
+            "English meanings: Princeton WordNet. German synonyms: OpenThesaurus (CC BY-SA 4.0). Local translations can be inaccurate. See the included privacy and license files.",
             "LinguaPet privacy", MessageBoxButton.OK, MessageBoxImage.Information);
     }
-
     private void Swap_Click(object sender, RoutedEventArgs e)
     {
         _activeRequest?.Cancel();
+        _speech.Cancel();
         string previousTranslation = _lastTranslation;
         int from = SourceLanguage.SelectedIndex;
         _initializing = true;
@@ -258,6 +242,7 @@ public partial class LookupWindow : Window
         }
 
         _activeRequest?.Cancel();
+        _speech.Cancel();
         LookupButton.IsEnabled = true;
         _lastTranslation = "";
         TranslationSpeechButton.IsEnabled = false;
@@ -301,6 +286,6 @@ public partial class LookupWindow : Window
         _activeRequest?.Cancel();
         _activeRequest?.Dispose();
         _speech.Dispose();
-        _httpClient.Dispose();
+
     }
 }
